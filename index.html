@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خدمتي | Khidmati</title>
+<style>
+:root{--ink:#24324a;--muted:#6d7889;--brand:#315c9b;--brand2:#eaf1fb;--gold:#f2ad4b;--bg:#f8f6f1;--line:#e9e4da;--coral:#e77b61;--cream:#fffdf8}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--brand)}.logo b{background:var(--brand);color:white;border-radius:12px;padding:8px 11px}
+nav{display:flex;gap:18px;align-items:center}nav a{color:var(--muted);text-decoration:none;font-size:14px}
+button,.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--brand);color:white;font-weight:700;cursor:pointer;font-size:14px}
+button.secondary{background:#eef1f6;color:var(--brand)}button:hover,.btn:hover{filter:brightness(.96)}
+main{max-width:1120px;margin:auto;padding:28px 20px}
+.hero{background:linear-gradient(120deg,#243c63,#426fa9);border-radius:24px;padding:38px;color:white;display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:center}
+.hero h1{font-size:36px;margin:0 0 12px;line-height:1.45}.hero p{color:#e5edfa;line-height:1.9;margin:0 0 22px}.hero .search{display:flex;background:white;padding:7px;border-radius:14px;gap:7px}.hero input{border:0;outline:0;flex:1;min-width:0;padding:10px;color:var(--ink)}
+.hero-art{position:relative;min-height:300px;border-radius:22px;overflow:hidden;background:#d9e5f2;box-shadow:0 18px 38px #10274755}
+.hero-art img{display:none}
+.hero-art:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#102747cc)}
+.hero-graphic{background:radial-gradient(circle at 50% 45%,#7699c7 0,#456d9f 38%,#29466f 75%);display:flex;align-items:center;justify-content:center;min-height:300px}
+.graphic-orbit{position:absolute;border:1px solid #ffffff55;border-radius:50%;width:230px;height:230px}.orbit-two{width:175px;height:175px;border-style:dashed}.graphic-center{width:112px;height:112px;border-radius:32px;background:#ffffffed;display:grid;place-items:center;font-size:58px;box-shadow:0 16px 38px #10274755;z-index:2}.graphic-chip{position:absolute;z-index:3;background:#fff;color:#294f87;padding:10px 12px;border-radius:13px;font-size:12px;font-weight:bold;box-shadow:0 8px 20px #10274744}.chip-one{top:54px;right:14px}.chip-two{bottom:68px;right:15px}.chip-three{top:95px;left:12px}
+.hero-art .hero-caption{position:absolute;z-index:2;bottom:17px;right:17px;left:17px;color:#fff;font-size:15px;font-weight:700;line-height:1.8}
+.hero-art .hero-mini{position:absolute;z-index:3;top:14px;right:14px;background:#fff;color:#294f87;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700;box-shadow:0 6px 18px #152c4c30}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 16px}.section-head h2{margin:0;font-size:22px}.section-head span{color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 8px;text-align:center;cursor:pointer}.cat:hover,.cat.active{border-color:var(--brand);background:var(--brand2)}.cat .ico{font-size:28px}.cat strong{display:block;margin-top:9px;font-size:14px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.filters select,.filters input{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;color:var(--ink)}
+.providers{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.provider{background:white;border:1px solid var(--line);border-radius:18px;padding:18px}.provider-top{display:flex;gap:12px;align-items:center}.avatar{width:52px;height:52px;border-radius:15px;background:var(--brand2);display:grid;place-items:center;font-size:26px}.provider h3{margin:0 0 5px;font-size:16px}.muted{color:var(--muted);font-size:13px}.rating{color:#a66b00;font-size:13px;margin:12px 0}.tag{display:inline-block;background:#edf2fa;color:var(--brand);padding:5px 9px;border-radius:20px;font-size:12px;margin:3px}.provider-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:28px}.ai{display:grid;grid-template-columns:.7fr 1.3fr;gap:20px;align-items:center}.ai h2{margin-top:0}.ai p{line-height:1.8;color:var(--muted)}.chatbox{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fbfcfd}.messages{height:150px;overflow:auto;display:flex;flex-direction:column;gap:9px;margin-bottom:10px}.msg{padding:10px 12px;border-radius:12px;max-width:90%;font-size:13px;line-height:1.7}.bot{background:#edf2fa;align-self:flex-start}.user{background:#eaf0fb;align-self:flex-end}.chatentry{display:flex;gap:8px}.chatentry input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
+.modal{display:none;position:fixed;inset:0;background:#10221f88;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.dialog{background:#fff;border-radius:20px;padding:22px;width:min(480px,100%);max-height:90vh;overflow:auto}.dialog h2{margin-top:0}.dialog label{display:block;font-size:13px;margin:12px 0 6px}.dialog input,.dialog textarea,.dialog select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}.dialog textarea{min-height:85px}.actions{display:flex;gap:9px;margin-top:16px}.notice{background:#fff8e7;border:1px solid #f3e2b6;border-radius:12px;padding:12px;color:#74520a;font-size:12px;line-height:1.7;margin-top:16px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:26px}.hero-art{min-height:220px}.hero-art img{height:220px}.categories{grid-template-columns:repeat(3,1fr)}.providers{grid-template-columns:1fr 1fr}.ai{grid-template-columns:1fr}nav{display:none}.how-grid{grid-template-columns:1fr!important}}
+@media(max-width:520px){.providers{grid-template-columns:1fr}.hero h1{font-size:27px}.hero .search{flex-wrap:wrap}.hero .search input{flex-basis:100%}.categories{gap:8px}.cat{padding:13px 4px}}
+
+.service-intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 16px}
+.service-intro h2{margin:0;font-size:24px}.service-intro p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.price-note{background:#fff5e5;border:1px solid #f3dfb9;color:#76521b;padding:12px 14px;border-radius:13px;font-size:12px;line-height:1.8;margin:14px 0 18px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service-card{background:#fff;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 5px 18px #25334a0a}
+.service-art{height:168px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#e8eef5}
+.service-art:before,.service-art:after{content:"";position:absolute;border-radius:50%;background:#ffffff22;z-index:1;pointer-events:none}
+.service-art:before{width:150px;height:150px;right:-25px;top:-65px}
+.service-art:after{width:95px;height:95px;left:-15px;bottom:-45px}
+.service-art img{display:none}.service-art .emoji{position:relative;z-index:2;font-size:48px;background:#ffffffc9;border-radius:22px;padding:17px;box-shadow:0 8px 22px #1b2d4320}
+.art-blue{background:linear-gradient(135deg,#dce9fa,#a9c7ef)}.art-peach{background:linear-gradient(135deg,#ffeadf,#f5bba7)}
+.art-yellow{background:linear-gradient(135deg,#fff1cb,#f4d58a)}.art-lilac{background:linear-gradient(135deg,#eee5fa,#cbb9e8)}
+.art-mint{background:linear-gradient(135deg,#e1f2e8,#a8d6b8)}.art-sky{background:linear-gradient(135deg,#e0f3f7,#a8dce7)}
+.service-body{padding:16px}.service-body h3{margin:0 0 6px;font-size:17px}
+.service-desc{color:var(--muted);font-size:12px;line-height:1.7;min-height:42px}
+.price-line{display:flex;align-items:baseline;gap:5px;margin:12px 0;padding:10px;background:#f7f8fb;border-radius:11px}
+.price-line strong{font-size:18px;color:#294f87}.price-line span{font-size:11px;color:var(--muted)}
+.detail-list{padding:0 18px 0 0;margin:8px 0 12px;color:#59677a;font-size:12px;line-height:1.9}
+.detail-list li{padding-right:1px}
+.card-actions{display:flex;gap:8px}.card-actions button{flex:1;padding:10px 8px;font-size:12px}
+.card-actions .outline{background:#fff;color:var(--brand);border:1px solid #cbd7e8}
+.detail-extra{display:none;background:#fbfaf7;border-top:1px solid var(--line);padding:12px 16px;color:#586477;font-size:12px;line-height:1.9}
+.detail-extra.show{display:block}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.hero-points span{font-size:11px;background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:7px 10px;color:white}
+@media(max-width:850px){.service-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.service-grid{grid-template-columns:1fr}.service-intro{display:block}.service-art{height:180px}.hero-art,.hero-art img{min-height:220px;height:220px}}
+
+
+/* Calculator and precise location controls */
+.calc-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin:28px 0;box-shadow:0 8px 26px #26364b0a}
+.calc-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.calc-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc-fields .full{grid-column:1/-1}
+.calc-fields label,.location-grid label{display:block;font-size:12px;color:#536176;margin-bottom:6px}
+.calc-fields input,.calc-fields select,.location-grid input,.location-grid select{width:100%;border:1px solid #dfe5ec;border-radius:11px;padding:12px;background:#fff;color:var(--ink);font:inherit}
+.estimate{background:linear-gradient(135deg,#eef4fc,#fff4ed);border:1px solid #dce5f1;border-radius:17px;padding:18px}
+.estimate small{color:var(--muted)}.estimate strong{display:block;font-size:25px;color:#294f87;margin:8px 0}
+.estimate p{font-size:12px;line-height:1.8;color:#66758b;margin:6px 0}
+.location-panel{border:1px solid var(--line);background:#fff;border-radius:17px;padding:16px;margin-top:12px}
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.location-grid .full{grid-column:1/-1}
+.gps-status{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+.detail-extra{display:none!important}
+.detail-extra.show{display:block!important;animation:fadein .18s ease}
+@keyframes fadein{from{opacity:.3;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.detail-extra h4{margin:0 0 7px;color:var(--ink)}
+.detail-extra ul{margin:6px 0;padding-right:18px}
+@media(max-width:760px){.calc-layout{grid-template-columns:1fr}.calc-fields,.location-grid{grid-template-columns:1fr}.calc-fields .full,.location-grid .full{grid-column:auto}}
+
+details{border-top:1px solid var(--line);padding:13px 2px}details summary{cursor:pointer;font-weight:700;color:var(--ink)}details p{margin:9px 0 2px;line-height:1.8}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.visual-band{display:grid;grid-template-columns:1fr;gap:16px;margin:22px 0}.visual-band img{display:none}.visual-copy{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center}.visual-copy h2{margin:0 0 8px}.visual-copy p{color:var(--muted);line-height:1.9;font-size:13px}@media(max-width:700px){.visual-band{grid-template-columns:1fr}}
+@media(max-width:800px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo"><b>خ</b> خدمتي <small style="font-size:11px;color:#7b8996">KHIDMATI</small></div><nav><a href="#howItWorks">كيف تعمل</a><a href="#priceCatalogue">الخدمات والأسعار</a><a href="#providers">مقدمو الخدمات</a><a href="#trust">الثقة والأمان</a><a href="#privacy">الخصوصية</a><a href="#faq">الأسئلة الشائعة</a></nav><button onclick="openModal()">اطلب خدمة</button></div></header>
+<main>
+<section class="hero"><div><div style="font-size:12px;font-weight:bold;letter-spacing:.3px;color:#dce8fb;margin-bottom:10px">منصة الخدمات المنزلية والمهنية في ولايتي بوسعادة والمسيلة</div><h1>خدمات دارك وخارج دارك…<br>تلقاها كاملة في خدمتي</h1><p>من تنظيف المنازل وصباغة الجدران، إلى السباكة والكهرباء والعناية بالحدائق. اختار الخدمة، افهم السعر وما يشمله، حدّد موقعك بدقة، ثم أرسل طلبك بخطوات واضحة ومن دون مفاجآت.</p><div class="search"><input id="searchInput" placeholder="اكتب الخدمة أو المشكلة لي تحتاج حلّها"><button onclick="searchProviders()">ابحث الآن</button></div><div class="hero-points"><span>📍 بوسعادة 68 والمسيلة 28</span><span>💰 تفصيل السعر قبل الطلب</span><span>🔒 وضوح في البيانات والاتفاق</span></div></div><div class="hero-art hero-graphic"><div class="graphic-orbit orbit-one"></div><div class="graphic-orbit orbit-two"></div><div class="graphic-center">🏠</div><div class="graphic-chip chip-one">🔧 سباكة وصيانة</div><div class="graphic-chip chip-two">🧹 تنظيف المنازل</div><div class="graphic-chip chip-three">⚡ كهرباء</div><span class="hero-mini">خدمات قريبة منك</span><div class="hero-caption">خدمات موثوقة تبدأ بمعلومة واضحة وسعر مفهوم</div></div></section>
+<section class="panel" id="howItWorks" style="margin-top:22px">
+<div class="section-head" style="margin:0 0 14px"><h2>كيفاش تخدم منصة خدمتي؟</h2><span>خدمات محلية في ولاية المسيلة</span></div>
+<div class="how-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+<div class="cat" style="cursor:default"><div class="ico">🔎</div><strong>1. اختار الخدمة</strong><p class="muted">حدد نوع العمل والبلدية لي تحتاج فيها الخدمة.</p></div>
+<div class="cat" style="cursor:default"><div class="ico">👷</div><strong>2. قارن الحرفيين</strong><p class="muted">شوف التخصص، المنطقة والتقييمات المتاحة.</p></div>
+<div class="cat" style="cursor:default"><div class="ico">📅</div><strong>3. ابعث طلبك</strong><p class="muted">عمّر طلب الخدمة وتواصل مع مقدمها.</p></div>
+</div>
+<p class="muted" style="margin:14px 0 0;line-height:1.8">خدمتي منصة تجمع أصحاب الخدمات المنزلية والمهنية في مكان واحد، باش تسهّل عليك تلقى الشخص المناسب بدل ما تضيع وقتك في البحث والسؤال.</p>
+</section>
+<section class="visual-band" aria-label="خدمات منزلية ومهنية">
+ 
+ <div class="visual-copy"><h2>كل خدمة واضحة قبل ما تطلبها</h2><p>شوف وصف الخدمة، نطاق السعر، واش داخل فيه، واش ممكن يتحسب زيادة، وكيفاش تحدد مكان التدخل. هدفنا ما تخليش حتى سؤال بلا جواب قبل ما تتواصل مع مقدم الخدمة.</p><div><span class="tag">سعر واضح</span><span class="tag">موقع محدد</span><span class="tag">طلب منظم</span></div></div>
+</section>
+<section class="panel" id="trust" style="margin-top:18px">
+ <div class="section-head" style="margin:0 0 12px"><h2>الثقة تبدأ بالوضوح</h2><span>نعرض لك ما يجب معرفته قبل الحجز</span></div>
+ <div class="how-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+  <div class="cat" style="cursor:default"><div class="ico">🧾</div><strong>سعر مفصّل</strong><p class="muted">اعرف هل السعر لليد العاملة فقط، وهل المواد والتنقل داخلان فيه.</p></div>
+  <div class="cat" style="cursor:default"><div class="ico">🪪</div><strong>هوية مقدم الخدمة</strong><p class="muted">اطلب الاسم الكامل ورقم الهاتف وأي وثيقة مهنية قبل الاتفاق.</p></div>
+  <div class="cat" style="cursor:default"><div class="ico">📍</div><strong>موقع واضح</strong><p class="muted">الولاية ثم البلدية فالحي والعنوان أو إحداثيات GPS.</p></div>
+  <div class="cat" style="cursor:default"><div class="ico">🤝</div><strong>اتفاق قبل العمل</strong><p class="muted">ثبّت التكلفة والمدة والمواد والضمان كتابةً قبل بداية الخدمة.</p></div>
+ </div>
+ <div class="notice">الشفافية مهمة: النسخة الحالية نموذج جامعي تجريبي، والملفات الظاهرة لمقدمي الخدمات أمثلة توضيحية وليست حسابات موثقة أو تقييمات حقيقية. لا تدفع عربوناً ولا تشارك رمزاً سرياً أو بيانات بطاقتك.</div>
+</section>
+
+<section class="calc-panel" id="priceCalculator">
+  <div class="service-intro" style="margin:0 0 16px">
+    <div><h2>احسب تكلفة خدمتك قبل الطلب</h2><p>اختار الخدمة وأدخل التفاصيل، ونحسبولك نطاق سعر تقريبي بالدينار الجزائري.</p></div>
+    <span class="tag">حاسبة تقديرية</span>
+  </div>
+  <div class="calc-layout">
+    <div class="calc-fields">
+      <div class="full"><label for="calcService">نوع الخدمة</label>
+        <select id="calcService" onchange="updateCalculator()">
+          <option value="cleaning">تنظيف المنازل</option><option value="painting">صباغة الجدران</option>
+          <option value="garden">جاردينيي والعناية بالحدائق</option><option value="plumbing">السباكة</option>
+          <option value="electric">الكهرباء المنزلية</option><option value="carpentry">النجارة</option>
+          <option value="ac">تركيب وصيانة المكيفات</option><option value="moving">نقل الأثاث</option>
+          <option value="pest">مكافحة الحشرات</option><option value="aluminium">الألمنيوم والزجاج</option>
+        </select>
+      </div>
+      <div id="calcDynamicFields" class="full"></div>
+      <div class="full"><button onclick="calculateEstimate()">احسب السعر التقديري</button></div>
+    </div>
+    <div class="estimate" aria-live="polite">
+      <small>التكلفة التقديرية لخدمتك</small>
+      <strong id="estimateValue">—</strong>
+      <p id="estimateExplain">أدخل تفاصيل الخدمة واضغط على «احسب السعر التقديري» لعرض نطاق السعر.</p>
+      <button class="secondary" onclick="requestCalculatedService()">اطلب هذه الخدمة</button>
+    </div>
+  </div>
+  <div class="price-note">النتيجة تقديرية وليست عرض سعر ملزماً. لا تشمل المواد أو قطع الغيار أو التنقل أو الأعمال الإضافية إلا إذا ذُكرت صراحة. السعر النهائي يؤكده مقدم الخدمة بعد المعاينة والاتفاق قبل بدء العمل.</div>
+</section>
+
+<section id="priceCatalogue">
+  <div class="service-intro">
+    <div><h2>اكتشف خدماتنا وأسعارها</h2><p>كل خدمة فيها وصف مختصر، واش يشمل السعر، وكيفاش يتحسب.</p></div>
+    <span class="tag">أسعار بالدينار الجزائري</span>
+  </div>
+  <div class="price-note">تنبيه مهم: الأسعار المعروضة نطاقات استرشادية داخل النموذج وليست متوسطات سوق موثقة أو عروضاً من مهنيين مسجلين. قد تختلف حسب البلدية، الموسم، المواد، صعوبة الوصول وحجم العمل. اطلب عرضاً مكتوباً ومفصلاً، ولا تبدأ الخدمة قبل الموافقة على السعر الإجمالي.</div>
+  <div class="service-grid">
+    <article class="service-card"><div class="service-art art-peach"><span class="emoji">🧹</span></div><div class="service-body"><h3>تنظيف المنازل</h3><div class="service-desc">تنظيف الشقق والمنازل والمطابخ والحمامات.</div><div class="price-line"><strong>2,500–5,000 دج</strong><span>/ زيارة أساسية</span></div><ul class="detail-list"><li>تنظيف الأرضيات والأسطح والغبار.</li><li>ترتيب وتنظيف المطبخ والحمام.</li><li>السعر يتغير حسب المساحة وحالة المنزل.</li></ul><div class="card-actions"><button onclick="openModal('تنظيف','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>يشمل السعر التقديري تنظيفاً عادياً لمساحة صغيرة إلى متوسطة. تنظيف النوافذ من الخارج، التنظيف العميق، أو توفير مواد خاصة قد يُحسب إضافياً. اتفقوا مسبقاً على عدد الغرف ومدة العمل ومن يوفر مواد التنظيف.</p><p><b>قبل تأكيد الطلب:</b> اطلب من مقدم الخدمة تحديد اليد العاملة والمواد والتنقل والمدة في عرض واضح، ولا توافق قبل معرفة التكلفة الإجمالية.</p></div></article>
+    <article class="service-card"><div class="service-art art-peach"><span class="emoji">🖌️</span></div><div class="service-body"><h3>صباغة الجدران</h3><div class="service-desc">طلاء الغرف والأسقف وتجديد ألوان المنزل.</div><div class="price-line"><strong>400–800 دج</strong><span>/ م² يد عاملة</span></div><ul class="detail-list"><li>تحضير الجدار وصنفرة خفيفة.</li><li>طبقتان طلاء عند الحاجة.</li><li>الطلاء والمعجون غير داخلين تلقائياً.</li></ul><div class="card-actions"><button onclick="openModal('طلاء','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>التقدير للمتر المربع لليد العاملة فقط. إصلاح التشققات الكبيرة، الرطوبة، المعجون، نوع الطلاء الممتاز، وارتفاع السقف قد يرفع التكلفة. يلزم قياس المساحة ومعاينة الحائط قبل الاتفاق.</p><p><b>قبل تأكيد الطلب:</b> اطلب من مقدم الخدمة تحديد اليد العاملة والمواد والتنقل والمدة في عرض واضح، ولا توافق قبل معرفة التكلفة الإجمالية.</p></div></article>
+    <article class="service-card"><div class="service-art art-mint"><span class="emoji">🌳</span></div><div class="service-body"><h3>جاردينيي والعناية بالحدائق</h3><div class="service-desc">قص العشب، تقليم الأشجار وتنظيف المساحات الخضراء.</div><div class="price-line"><strong>2,000–5,000 دج</strong><span>/ زيارة</span></div><ul class="detail-list"><li>قص العشب وإزالة الأعشاب.</li><li>تقليم خفيف وترتيب الحديقة.</li><li>النباتات والأسمدة تُحسب منفصلة.</li></ul><div class="card-actions"><button onclick="openModal('بستنة وتنسيق الحدائق','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>السعر حسب مساحة الحديقة وكمية الأشجار وحالة المكان. نقل مخلفات التقليم، شراء النباتات، التربة والأسمدة أو تركيب نظام السقي ليست ضمن السعر الأساسي إلا إذا اتُّفق عليها.</p><p><b>قبل تأكيد الطلب:</b> اطلب من مقدم الخدمة تحديد اليد العاملة والمواد والتنقل والمدة في عرض واضح، ولا توافق قبل معرفة التكلفة الإجمالية.</p></div></article>
+    <article class="service-card"><div class="service-art art-sky"><span class="emoji">🚰</span></div><div class="service-body"><h3>السباكة</h3><div class="service-desc">إصلاح تسربات المياه والحنفيات والأنابيب.</div><div class="price-line"><strong>1,500–3,500 دج</strong><span>/ تدخل بسيط</span></div><ul class="detail-list"><li>تشخيص العطل وإصلاح بسيط.</li><li>قطع الغيار والمواد غير مشمولة.</li><li>الأعطال الكبيرة تحتاج معاينة.</li></ul><div class="card-actions"><button onclick="openModal('سباكة','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>يشمل التقدير زيارة وإصلاحاً بسيطاً مثل تبديل حنفية أو معالجة تسرب ظاهر. تكسير الجدران، تغيير أنابيب مخفية، وقطع الغيار والتنقل خارج البلدية قد تُحسب منفصلة.</p><p><b>قبل تأكيد الطلب:</b> اطلب من مقدم الخدمة تحديد اليد العاملة والمواد والتنقل والمدة في عرض واضح، ولا توافق قبل معرفة التكلفة الإجمالية.</p></div></article>
+    <article class="service-card"><div class="service-art art-yellow"><span class="emoji">💡</span></div><div class="service-body"><h3>الكهرباء المنزلية</h3><div class="service-desc">تركيب مصابيح ومآخذ وتشخيص الأعطال الكهربائية.</div><div class="price-line"><strong>1,500–4,000 دج</strong><span>/ تدخل بسيط</span></div><ul class="detail-list"><li>فحص أولي وعمل كهربائي بسيط.</li><li>الأسلاك والقواطع والقطع منفصلة.</li><li>السلامة وفصل التيار ضروريان.</li></ul><div class="card-actions"><button onclick="openModal('كهرباء','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>السعر تقديري لتدخل بسيط، ولا يشمل تمديد شبكة جديدة أو تغيير لوحة كهربائية أو إصلاح أعطال معقدة. لا تحاول لمس الأسلاك المكشوفة؛ اترك الفحص لمختص.</p><p><b>قبل تأكيد الطلب:</b> اطلب من مقدم الخدمة تحديد اليد العاملة والمواد والتنقل والمدة في عرض واضح، ولا توافق قبل معرفة التكلفة الإجمالية.</p></div></article>
+    <article class="service-card"><div class="service-art art-lilac"><span class="emoji">🪚</span></div><div class="service-body"><h3>النجارة</h3><div class="service-desc">تصليح الأبواب والخزائن وتركيب الرفوف والأثاث.</div><div class="price-line"><strong>1,500–4,500 دج</strong><span>/ إصلاح بسيط</span></div><ul class="detail-list"><li>تعديل مفصلات أو مقبض أو باب.</li><li>الخشب والإكسسوارات منفصلة.</li><li>التفصيل حسب القياسات بعرض خاص.</li></ul><div class="card-actions"><button onclick="openModal('نجارة','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>التقدير لإصلاح بسيط، أما صناعة خزانة أو باب جديد فتحتاج قياسات ونوع الخشب والتصميم، ثم عرض سعر منفصل قبل بدء العمل.</p><p><b>قبل تأكيد الطلب:</b> اطلب من مقدم الخدمة تحديد اليد العاملة والمواد والتنقل والمدة في عرض واضح، ولا توافق قبل معرفة التكلفة الإجمالية.</p></div></article>
+    <article class="service-card"><div class="service-art art-sky"><span class="emoji">❄️</span></div><div class="service-body"><h3>تركيب وصيانة المكيفات</h3><div class="service-desc">تركيب المكيف وتنظيفه وفحص الأعطال الشائعة.</div><div class="price-line"><strong>3,000–8,000 دج</strong><span>/ خدمة أساسية</span></div><ul class="detail-list"><li>تنظيف أو فحص حسب نوع الطلب.</li><li>النحاس والغاز والقطع قد تكون إضافية.</li><li>التركيب الجديد يتطلب معاينة.</li></ul><div class="card-actions"><button onclick="openModal('تركيب المكيفات','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>السعر يختلف بين التنظيف والصيانة والتركيب. طول الأنابيب، مكان الوحدة الخارجية، نوع المكيف، تعبئة الغاز والقطع عوامل تغيّر السعر؛ اطلب تفصيلاً مكتوباً قبل التنفيذ.</p><p><b>قبل تأكيد الطلب:</b> اطلب من مقدم الخدمة تحديد اليد العاملة والمواد والتنقل والمدة في عرض واضح، ولا توافق قبل معرفة التكلفة الإجمالية.</p></div></article>
+    <article class="service-card"><div class="service-art art-yellow"><span class="emoji">🚚</span></div><div class="service-body"><h3>نقل الأثاث</h3><div class="service-desc">نقل الأثاث والأجهزة داخل البلدية أو بين البلديات.</div><div class="price-line"><strong>4,000–12,000 دج</strong><span>/ نقلة صغيرة</span></div><ul class="detail-list"><li>السعر حسب المسافة وحجم الحمولة.</li><li>العمال والرفع للطوابق قد يضافان.</li><li>التغليف والتفكيك يُتفق عليهما.</li></ul><div class="card-actions"><button onclick="openModal('نقل الأثاث','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>أرسل قائمة تقريبية بالأغراض، عنوان الانطلاق والوجهة، الطابق ووجود مصعد. السعر النهائي يشمل ما يتم الاتفاق عليه فقط مثل عدد العمال والتغليف وفك وتركيب الأثاث.</p><p><b>قبل تأكيد الطلب:</b> اطلب من مقدم الخدمة تحديد اليد العاملة والمواد والتنقل والمدة في عرض واضح، ولا توافق قبل معرفة التكلفة الإجمالية.</p></div></article>
+    <article class="service-card"><div class="service-art art-mint"><span class="emoji">🛡️</span></div><div class="service-body"><h3>مكافحة الحشرات</h3><div class="service-desc">معالجة الحشرات المنزلية والقوارض حسب الحالة.</div><div class="price-line"><strong>2,500–6,000 دج</strong><span>/ زيارة أولية</span></div><ul class="detail-list"><li>تقييم نوع الحشرة ومكان انتشارها.</li><li>نوع المادة وعدد الزيارات يغيّران السعر.</li><li>تعليمات السلامة قبل وبعد المعالجة.</li></ul><div class="card-actions"><button onclick="openModal('مكافحة الحشرات','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>لازم مقدم الخدمة يوضح المادة المستعملة، أماكن المعالجة، مدة إخلاء المكان، ووقت العودة الآمن. الإصابات الكبيرة أو تكرار الزيارة قد يتطلبان تكلفة إضافية.</p><p><b>قبل تأكيد الطلب:</b> اطلب من مقدم الخدمة تحديد اليد العاملة والمواد والتنقل والمدة في عرض واضح، ولا توافق قبل معرفة التكلفة الإجمالية.</p></div></article>
+    <article class="service-card"><div class="service-art art-lilac"><span class="emoji">🪟</span></div><div class="service-body"><h3>الألمنيوم والزجاج</h3><div class="service-desc">تركيب وإصلاح النوافذ والأبواب والزجاج.</div><div class="price-line"><strong>حسب القياس</strong><span>/ عرض سعر</span></div><ul class="detail-list"><li>قياس ومعاينة قبل التصنيع.</li><li>السعر حسب النوع والسماكة والمساحة.</li><li>التركيب والنقل يوضّحان في العرض.</li></ul><div class="card-actions"><button onclick="openModal('تركيب الألمنيوم','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>لا نعرض رقماً موحداً لأن المقاس ونوع الألمنيوم والزجاج والإكسسوارات تختلف كثيراً. اطلب عرضاً مفصلاً يتضمن المواد والقياسات والتركيب والضمان إن وجد.</p><p><b>قبل تأكيد الطلب:</b> اطلب من مقدم الخدمة تحديد اليد العاملة والمواد والتنقل والمدة في عرض واضح، ولا توافق قبل معرفة التكلفة الإجمالية.</p></div></article>
+    <article class="service-card"><div class="service-art art-blue"><span class="emoji">🧺</span></div><div class="service-body"><h3>تصليح الأجهزة المنزلية</h3><div class="service-desc">تشخيص وصيانة الغسالات والثلاجات والأفران والأجهزة الصغيرة.</div><div class="price-line"><strong>بعد التشخيص</strong><span>/ حسب العطل</span></div><ul class="detail-list"><li>فحص أولي وتحديد سبب العطل.</li><li>قطع الغيار تُسعّر منفصلة.</li><li>اطلب ثمن التشخيص قبل الزيارة.</li></ul><div class="card-actions"><button onclick="openModal('تصليح أجهزة','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>لا يمكن وضع سعر موحد قبل معرفة نوع الجهاز وماركته والعطل. اتفق على تكلفة التشخيص، وثمن القطع، واليد العاملة، وهل توجد كفالة على الإصلاح والقطعة المستبدلة.</p></div></article>
+    <article class="service-card"><div class="service-art art-yellow"><span class="emoji">🔑</span></div><div class="service-body"><h3>الأقفال والمفاتيح</h3><div class="service-desc">فتح الأبواب عند الضرورة وتبديل الأقفال وصيانة المفاتيح.</div><div class="price-line"><strong>حسب نوع القفل</strong><span>/ معاينة أولية</span></div><ul class="detail-list"><li>حدد نوع الباب والقفل.</li><li>القفل الجديد والقطع منفصلة.</li><li>تحقق من هوية الفني قبل إدخاله.</li></ul><div class="card-actions"><button onclick="openModal('أقفال ومفاتيح','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>السعر يتغير حسب نوع القفل، وقت التدخل، وهل المطلوب فتحاً دون إتلاف أو تغيير القفل كاملاً. اطلب السعر قبل بدء العمل، ولا تشارك صور مفاتيحك أو رموز الدخول علناً.</p></div></article>
+    <article class="service-card"><div class="service-art art-sky"><span class="emoji">🚿</span></div><div class="service-body"><h3>سخانات المياه</h3><div class="service-desc">فحص وصيانة السخانات الكهربائية والغازية.</div><div class="price-line"><strong>بعد الفحص</strong><span>/ حسب النوع والعطل</span></div><ul class="detail-list"><li>تحديد نوع السخان ومصدر الطاقة.</li><li>القطع والمواد غير مشمولة.</li><li>أعطال الغاز تتطلب مختصاً مؤهلاً.</li></ul><div class="card-actions"><button onclick="openModal('سخانات المياه','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>التكلفة تعتمد على نوع السخان، التشخيص، القطع والمواد. عند وجود رائحة غاز، أغلقي مصدر الغاز إن كان ذلك آمناً، هوّي المكان، ولا تشغلي الكهرباء أو اللهب واتصلي بالجهات المختصة.</p></div></article>
+    <article class="service-card"><div class="service-art art-lilac"><span class="emoji">📡</span></div><div class="service-body"><h3>الشبكات والإنترنت والكاميرات</h3><div class="service-desc">تركيب راوتر، تمديد شبكة داخلية، وضبط كاميرات المراقبة.</div><div class="price-line"><strong>حسب عدد النقاط</strong><span>/ معاينة</span></div><ul class="detail-list"><li>حدد عدد الغرف والأجهزة.</li><li>الأجهزة والكابلات تُحسب منفصلة.</li><li>اتفق على إعدادات الخصوصية وكلمات المرور.</li></ul><div class="card-actions"><button onclick="openModal('شبكات وإنترنت','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>السعر يعتمد على عدد نقاط الشبكة وطول الكابلات ونوع الأجهزة ومكان التركيب. لا تسلّم كلمات مرورك الشخصية؛ أدخلها بنفسك وغيّر كلمات المرور الافتراضية بعد التركيب.</p></div></article>
+    <article class="service-card"><div class="service-art art-peach"><span class="emoji">🧵</span></div><div class="service-body"><h3>الخياطة وتعديلات الملابس</h3><div class="service-desc">تقصير وتضييق الملابس وإصلاح السحابات والتعديلات البسيطة.</div><div class="price-line"><strong>حسب القطعة</strong><span>/ نوع التعديل</span></div><ul class="detail-list"><li>حدد نوع القماش والتعديل.</li><li>السعر قبل القص أو التغيير.</li><li>موعد التسليم يُتفق عليه.</li></ul><div class="card-actions"><button onclick="openModal('خياطة','المسيلة')">اطلب الخدمة</button><button class="outline" onclick="toggleDetails(this)">تفاصيل السعر</button></div></div><div class="detail-extra"><h4>تفاصيل الخدمة والسعر</h4><p>تختلف التكلفة حسب نوع القماش، صعوبة التعديل، وهل توجد بطانة أو سحّاب أو إكسسوارات. اتفقي على السعر وموعد التسليم قبل ترك القطعة.</p></div></article>
+  </div>
+</section>
+
+<div class="section-head" id="services"><h2>وش تقدر تلقى في خدمتي؟</h2><span>خدمات متنوعة للدار والحديقة والصيانة</span></div>
+<div class="categories" id="categories">
+<div class="cat" data-cat="سباكة" onclick="chooseCat(this)"><div class="ico">🚰</div><strong>سباكة</strong></div>
+<div class="cat" data-cat="كهرباء" onclick="chooseCat(this)"><div class="ico">💡</div><strong>كهرباء</strong></div>
+<div class="cat" data-cat="نجارة" onclick="chooseCat(this)"><div class="ico">🪚</div><strong>نجارة</strong></div>
+<div class="cat" data-cat="تنظيف" onclick="chooseCat(this)"><div class="ico">🧹</div><strong>تنظيف</strong></div>
+<div class="cat" data-cat="طلاء" onclick="chooseCat(this)"><div class="ico">🖌️</div><strong>طلاء</strong></div>
+<div class="cat" data-cat="تصليح أجهزة" onclick="chooseCat(this)"><div class="ico">🔧</div><strong>تصليح أجهزة</strong></div>
+<div class="cat" data-cat="بستنة وتنسيق الحدائق" onclick="chooseCat(this)"><div class="ico">🌳</div><strong>جاردينيي وحدائق</strong></div>
+<div class="cat" data-cat="تركيب المكيفات" onclick="chooseCat(this)"><div class="ico">❄️</div><strong>مكيفات</strong></div>
+<div class="cat" data-cat="نقل الأثاث" onclick="chooseCat(this)"><div class="ico">🚚</div><strong>نقل الأثاث</strong></div>
+<div class="cat" data-cat="مكافحة الحشرات" onclick="chooseCat(this)"><div class="ico">🛡️</div><strong>مكافحة الحشرات</strong></div>
+<div class="cat" data-cat="تركيب الألمنيوم" onclick="chooseCat(this)"><div class="ico">🪟</div><strong>ألمنيوم وزجاج</strong></div>
+<div class="cat" data-cat="خياطة" onclick="chooseCat(this)"><div class="ico">🧵</div><strong>خياطة وتعديلات</strong></div>
+<div class="cat" data-cat="تصليح أجهزة" onclick="chooseCat(this)"><div class="ico">🧺</div><strong>تصليح الأجهزة</strong></div>
+<div class="cat" data-cat="أقفال ومفاتيح" onclick="chooseCat(this)"><div class="ico">🔑</div><strong>أقفال ومفاتيح</strong></div>
+<div class="cat" data-cat="سخانات المياه" onclick="chooseCat(this)"><div class="ico">🚿</div><strong>سخانات المياه</strong></div>
+<div class="cat" data-cat="شبكات وإنترنت" onclick="chooseCat(this)"><div class="ico">📡</div><strong>شبكات وإنترنت</strong></div>
+</div>
+<div class="section-head" id="providers"><h2>حرفيون ومقدمو خدمات</h2><span id="countLabel">حسابات نموذجية للتوضيح فقط</span></div>
+<div class="filters">
+<select id="filterWilaya" onchange="populateCommune('filterWilaya','cityFilter');renderProviders()"><option value="">كل الولايات</option><option value="68">ولاية بوسعادة (68)</option><option value="28">ولاية المسيلة (28)</option></select>
+<select id="cityFilter" onchange="renderProviders()"><option value="">كل البلديات</option></select>
+<select id="sortFilter" onchange="renderProviders()"><option value="rating">الأعلى تقييماً</option><option value="name">الاسم</option></select>
+<button class="secondary" onclick="resetFilters()">إظهار الكل</button></div>
+<div class="providers" id="providersList"></div>
+<section class="panel ai" id="assistant"><div><h2>🤖 المساعد الذكي لخدمتي</h2><p>اكتب المشكلة التي تواجهك، وسيساعدك المساعد على تحديد نوع الحرفي الذي تحتاجه واقتراح خطوات أولية.</p><div class="notice">هذه نسخة تجريبية: المطابقة الحالية تعتمد على كلمات مفتاحية محلية، وسيتم ربطها لاحقاً بنموذج ذكاء اصطناعي عبر API.</div></div><div class="chatbox"><div class="messages" id="messages"><div class="msg bot">مرحبا بيك! واش هي المشكلة أو الخدمة لي تحتاجها؟</div></div><div class="chatentry"><input id="chatInput" placeholder="مثلاً: الحنفية راهي تسرب الماء..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">إرسال</button></div></div></section>
+<section class="panel" id="privacy" style="margin-top:22px">
+ <div class="section-head" style="margin:0 0 12px"><h2>سياسة الخصوصية وحماية البيانات</h2><span>نسخة تجريبية تعليمية – توضيح شفاف</span></div>
+ <p style="font-size:13px;line-height:1.9;color:#5f6d80">تحترم منصة خدمتي خصوصية الزائر، وتوضح هذه السياسة نوع المعلومات التي يطلبها النموذج وكيفية استعمالها. هذه الوثيقة تخص النموذج التجريبي المعروض لأغراض جامعية، ولا تمثل بعد سياسة تشغيل تجاري أو خدمة إلكترونية منشورة.</p>
+ <div class="how-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+  <div class="cat" style="text-align:right;cursor:default"><strong>1. المعلومات المطلوبة</strong><p class="muted">قد يطلب نموذج الخدمة الاسم ورقم الهاتف ونوع الخدمة والولاية والبلدية والحي ووصف الطلب. لا تطلبي أو تدخلي كلمات المرور أو بيانات البطاقات أو رموز التحقق.</p></div>
+  <div class="cat" style="text-align:right;cursor:default"><strong>2. مكان حفظ المعلومات</strong><p class="muted">في هذا النموذج، عند إرسال الطلب تُحفظ البيانات في مساحة التخزين المحلية للمتصفح على نفس الجهاز (Local Storage)، ولا تُرسل إلى خادم أو إلى حرفي.</p></div>
+  <div class="cat" style="text-align:right;cursor:default"><strong>3. الموقع الجغرافي</strong><p class="muted">لا يُطلب الموقع إلا عند ضغط المستخدم على زر GPS ومنح إذن المتصفح. يمكن رفض الإذن واختيار الولاية والبلدية والعنوان يدوياً. راجع البيانات قبل الإرسال.</p></div>
+  <div class="cat" style="text-align:right;cursor:default"><strong>4. الصور والخدمات الخارجية</strong><p class="muted">لا تعتمد المنصة على صور توضيحية خارجية؛ وتُعرض الخدمات باستعمال رموز وتصميمات داخلية لتقليل الاتصالات الخارجية.</p></div>
+  <div class="cat" style="text-align:right;cursor:default"><strong>5. مدة الاحتفاظ والحذف</strong><p class="muted">تبقى الطلبات التجريبية في متصفح الجهاز إلى أن تُمسح بيانات الموقع أو التخزين المحلي يدوياً. لا توجد حالياً لوحة إدارة أو آلية حذف من طرف المنصة.</p></div>
+  <div class="cat" style="text-align:right;cursor:default"><strong>6. حقوق المستخدم</strong><p class="muted">يمكنك عدم إدخال البيانات أو رفض GPS. لا تستعملي بيانات أشخاص آخرين دون موافقتهم، ولا تشاركي معلومات حساسة في وصف الطلب.</p></div>
+ </div>
+ <div class="notice"><b>تنبيه خصوصية:</b> هذه النسخة مخصصة للعرض والتقييم الأكاديمي. لا تدخلي فيها بيانات شخصية حقيقية. قبل الإطلاق الفعلي يجب إعداد خادم آمن، تشفير الاتصال، صلاحيات وصول، سياسة احتفاظ وحذف، وآلية لممارسة حقوق أصحاب البيانات وفق القوانين المعمول بها.</div>
+ <h3 style="margin:18px 0 8px">إجراءات الأمان الموصى بها</h3>
+ <ul class="detail-list" style="font-size:13px"><li>استخدام اتصال HTTPS عند نشر المنصة.</li><li>عدم تخزين كلمات المرور أو بيانات الدفع في المتصفح.</li><li>التحقق من هوية مقدمي الخدمات قبل منحهم شارة موثّق.</li><li>عدم نشر أرقام الهواتف أو العناوين للعموم دون موافقة.</li><li>تقييد الوصول إلى الطلبات وتسجيل العمليات الإدارية عند تشغيل قاعدة بيانات.</li><li>إبلاغ المستخدم بوضوح عند تغيير السعر أو إضافة تكاليف قبل تنفيذ الخدمة.</li></ul>
+ <p class="muted" style="font-size:11px">آخر تحديث: 17 ديسمبر 2026 · مسؤول المشروع: فريق منصة خدمتي (نموذج جامعي).</p>
+</section>
+
+<section class="panel" id="faq">
+ <div class="section-head" style="margin:0 0 12px"><h2>أسئلة يطرحها الزبائن</h2><span>إجابات قبل إرسال الطلب</span></div>
+ <details><summary>هل السعر الظاهر هو السعر النهائي؟</summary><p class="muted">لا. هو تقدير أولي فقط. السعر النهائي يجب أن يحدده مقدم الخدمة بعد فهم العمل، مع فصل اليد العاملة والمواد وقطع الغيار والتنقل وأي رسوم إضافية.</p></details>
+ <details><summary>كيف نضمن أن مقدم الخدمة موثوق؟</summary><p class="muted">في النسخة التجريبية لا يوجد تحقق فعلي بعد. عند إطلاق الخدمة الحقيقية يجب مراجعة الهوية ووسائل الاتصال والوثائق المهنية، وإظهار شارة التحقق فقط بعد مراجعة فعلية.</p></details>
+ <details><summary>هل تحديد GPS يعطي عنواني تلقائياً؟</summary><p class="muted">يسجل إحداثيات الموقع عند موافقتك، ويحاول تحويلها إلى عنوان تقريبي عبر خدمة خرائط خارجية. راجع الولاية والبلدية والحي يدوياً قبل الإرسال لأن دقة العنوان قد تختلف.</p></details>
+ <details><summary>هل طلبي يذهب مباشرة إلى حرفي؟</summary><p class="muted">في هذا النموذج يُحفظ الطلب على نفس الجهاز للتجربة فقط، ولا يُرسل إلى مهني حقيقي. الإرسال الفعلي يحتاج خادماً وقاعدة بيانات وحسابات مقدمي خدمات.</p></details>
+ <details><summary>ماذا أفعل إذا تغير السعر بعد وصول الحرفي؟</summary><p class="muted">لا توافق على أعمال إضافية قبل استلام السعر الجديد وتفصيل سببه والموافقة عليه. احتفظ بالمحادثة أو العرض المكتوب.</p></details>
+</section>
+</main>
+<footer>© 2026 خدمتي – Khidmati | نموذج جامعي تجريبي لخدمات ولايتي بوسعادة والمسيلة · <a href="#privacy" style="color:inherit">سياسة الخصوصية</a></footer>
+<div class="modal" id="requestModal"><div class="dialog"><h2>طلب خدمة جديدة</h2><p class="muted">عمّر المعلومات التالية لإرسال طلبك التجريبي. نحتاج الولاية والبلدية والحي حتى يوصل الطلب للمكان الصحيح.</p><label>الاسم</label><input id="customerName" placeholder="اسمك"><label>رقم الهاتف</label><input id="customerPhone" type="tel" inputmode="tel" placeholder="05 أو 06 أو 07 — 10 أرقام"><label>نوع الخدمة</label><select id="requestType"><option>سباكة</option><option>كهرباء</option><option>نجارة</option><option>تنظيف</option><option>طلاء</option><option>تصليح أجهزة</option><option>تنظيف</option><option>بستنة وتنسيق الحدائق</option><option>تركيب المكيفات</option><option>نقل الأثاث</option><option>مكافحة الحشرات</option><option>تركيب الألمنيوم</option><option>خياطة</option><option>أقفال ومفاتيح</option><option>سخانات المياه</option><option>شبكات وإنترنت</option><option>خدمة أخرى</option></select><div class="location-panel"><h3 style="margin:0 0 12px;font-size:15px">📍 مكان تنفيذ الخدمة</h3>
+<div class="location-grid">
+<div><label for="requestWilaya">الولاية</label><select id="requestWilaya" onchange="populateCommune('requestWilaya','requestCity')"><option value="">اختر الولاية</option><option value="68">ولاية بوسعادة (68)</option><option value="28">ولاية المسيلة (28)</option></select></div>
+<div><label for="requestCity">البلدية</label><select id="requestCity"><option value="">اختر الولاية أولاً</option></select></div>
+<div class="full"><label for="requestDistrict">الحي / المنطقة</label><input id="requestDistrict" placeholder="مثلاً: وسط المدينة، حي 500 مسكن..."></div>
+<div class="full"><label for="requestAddress">العنوان أو أقرب معلم</label><input id="requestAddress" placeholder="اسم الشارع، رقم العمارة أو معلم قريب"></div>
+<div class="full"><button type="button" class="secondary" onclick="detectLocation()">📍 تحديد موقعي الحالي عبر GPS</button><div id="gpsStatus" class="gps-status">يمكنك اختيار الولاية والبلدية يدوياً. تحديد GPS يتطلب السماح للمتصفح بالوصول للموقع.</div></div>
+</div></div><label>اشرح المشكلة</label><textarea id="requestDesc" placeholder="اكتب العطل، الحجم، متى يناسبك التواصل، وأي تفاصيل تساعد على تقدير العمل..."></textarea><p class="muted">في هذا النموذج التجريبي تُحفظ بيانات الطلب محلياً على هذا الجهاز فقط، ولا تُرسل إلى حرفي أو خادم. لا تدخلي معلومات حساسة.</p><label style="display:flex;gap:8px;align-items:flex-start;line-height:1.7"><input id="privacyConsent" type="checkbox" style="width:auto;margin-top:4px"> أوافق على معالجة المعلومات التي أدخلتها محلياً لغرض تجربة نموذج طلب الخدمة، بعد اطلاعي على <a href="#privacy" onclick="closeModal()" style="color:#315c9b">سياسة الخصوصية</a>.</label><div class="actions"><button onclick="submitRequest()">إرسال الطلب</button><button class="secondary" onclick="closeModal()">إلغاء</button></div><div id="requestResult"></div></div></div>
+<script>
+const data=[
+{name:"عبد القادر",job:"سباكة",city:"بوسعادة",rating:4.9,icon:"🚰",desc:"تركيب وإصلاح الحنفيات وتسربات المياه"},
+{name:"سمير",job:"كهرباء",city:"المسيلة",rating:4.8,icon:"💡",desc:"تركيب الإنارة وإصلاح الأعطال المنزلية"},
+{name:"كمال",job:"نجارة",city:"سيدي عيسى",rating:4.7,icon:"🪚",desc:"أبواب، خزائن وأثاث حسب الطلب"},
+{name:"مراد",job:"تصليح أجهزة",city:"المسيلة",rating:4.6,icon:"🔧",desc:"صيانة الغسالات والثلاجات والأجهزة"},
+{name:"فاطمة",job:"تنظيف",city:"بوسعادة",rating:4.9,icon:"🧹",desc:"تنظيف المنازل والمكاتب"},
+{name:"يوسف",job:"طلاء",city:"حمام الضلعة",rating:4.5,icon:"🖌️",desc:"صباغة الجدران والأسقف والديكورات الداخلية"},
+{name:"بلال",job:"بستنة وتنسيق الحدائق",city:"المسيلة",rating:4.8,icon:"🌳",desc:"قص العشب، تقليم الأشجار والعناية بالحدائق"},
+{name:"رياض",job:"تركيب المكيفات",city:"بوسعادة",rating:4.7,icon:"❄️",desc:"تركيب وتنظيف وصيانة أجهزة التكييف"},
+{name:"نور الدين",job:"نقل الأثاث",city:"سيدي عيسى",rating:4.6,icon:"🚚",desc:"نقل الأثاث المنزلي والمكتبي مع المساعدة في الترتيب"},
+{name:"عمار",job:"مكافحة الحشرات",city:"المسيلة",rating:4.4,icon:"🛡️",desc:"خدمات مكافحة الحشرات والقوارض بطرق مناسبة"},
+{name:"مراد",job:"تركيب الألمنيوم",city:"مقرة",rating:4.5,icon:"🪟",desc:"تركيب نوافذ وأبواب الألمنيوم والزجاج"},
+{name:"ليلى",job:"خياطة",city:"بوسعادة",rating:4.9,icon:"🧵",desc:"تعديلات الملابس والخياطة حسب الطلب"},
+{name:"نادية",job:"تنظيف",city:"المسيلة",rating:4.8,icon:"🧹",desc:"تنظيف المنازل والمطابخ والحمامات"}
+];
+let selected="";
+
+const communesByWilaya = {"68":['بوسعادة','الخبانة','المسيف','أولاد سيدي إبراهيم','سيدي عامر','تامسة','بن سرور','أولاد سليمان','الحوامد','الهامل','الزرزور','محمد بوضياف','بنزوه','بئر الفضة','عين فارس','سيدي امحمد','مناعة','عين الملح','أمجدل','سليم','عين الريش','ولتام','جبل مساعد'],"28":['المسيلة','المعاضيد','حمام الضلعة','أولاد دراج','تارمونت','المطارفة','الشلال','أولاد ماضي','مقرة','برهوم','عين الخضراء','أولاد عدي القبالة','بلعايبة','سيدي عيسى','عين الحجل','سيدي هجرس','ونوغة','أولاد منصور','المعاريف','الدهاهنة','بوطي السايح','خطوطي سد الجير','السوامع','بني يلمان']};
+const bouSet = new Set(communesByWilaya["68"]);
+function populateCommune(wilayaId, communeId) {
+  const wilaya=document.getElementById(wilayaId), commune=document.getElementById(communeId);
+  if(!wilaya||!commune)return;
+  const list=communesByWilaya[wilaya.value]||[];
+  const previous=commune.value;
+  commune.innerHTML='<option value="">اختر البلدية</option>'+list.map(x=>`<option value="${x}">${x}</option>`).join('');
+  if(list.includes(previous))commune.value=previous;
+}
+function wilayaOfCommune(commune){return bouSet.has(commune)?"68":(commune?"28":"");}
+function updateCalculator(){
+ const type=document.getElementById('calcService').value, host=document.getElementById('calcDynamicFields');
+ const fields={
+  cleaning:'<div class="calc-fields"><div><label>عدد الغرف</label><input id="calcRooms" type="number" min="1" max="20" value="3"></div><div><label>نوع التنظيف</label><select id="calcLevel"><option value="normal">تنظيف عادي</option><option value="deep">تنظيف عميق</option></select></div></div>',
+  painting:'<div class="calc-fields"><div><label>مساحة الجدران بالمتر المربع</label><input id="calcArea" type="number" min="1" value="50"></div><div><label>هل الطلاء من عندك؟</label><select id="calcMaterials"><option value="labor">نعم، اليد العاملة فقط</option><option value="included">لا، أريد احتساب مواد تقريبياً</option></select></div></div>',
+  garden:'<div class="calc-fields"><div><label>مساحة الحديقة بالمتر المربع</label><input id="calcGardenArea" type="number" min="1" value="100"></div><div><label>نوع العمل</label><select id="calcGardenType"><option value="trim">قص عشب وترتيب</option><option value="full">تنسيق وعناية أوسع</option></select></div></div>',
+  plumbing:'<div class="calc-fields"><div><label>عدد التدخلات البسيطة</label><input id="calcCount" type="number" min="1" max="10" value="1"></div><div><label>نوع العطل</label><select id="calcWork"><option>تسرب أو حنفية</option><option>انسداد بسيط</option><option>فحص أولي</option></select></div></div>',
+  electric:'<div class="calc-fields"><div><label>عدد الأعمال البسيطة</label><input id="calcCount" type="number" min="1" max="10" value="1"></div><div><label>نوع العمل</label><select id="calcWork"><option>تركيب مصباح أو مأخذ</option><option>فحص عطل بسيط</option></select></div></div>',
+  carpentry:'<div class="calc-fields"><div><label>عدد الإصلاحات البسيطة</label><input id="calcCount" type="number" min="1" max="10" value="1"></div><div><label>نوع الإصلاح</label><select id="calcWork"><option>مفصلات أو مقبض</option><option>تعديل باب أو خزانة</option></select></div></div>',
+  ac:'<div class="calc-fields"><div><label>عدد المكيفات</label><input id="calcCount" type="number" min="1" max="10" value="1"></div><div><label>الخدمة المطلوبة</label><select id="calcAcType"><option value="clean">تنظيف وصيانة أساسية</option><option value="install">تركيب</option></select></div></div>',
+  moving:'<div class="calc-fields"><div><label>حجم الحمولة</label><select id="calcLoad"><option value="small">صغيرة</option><option value="medium">متوسطة</option><option value="large">كبيرة</option></select></div><div><label>المسافة التقريبية (كم)</label><input id="calcKm" type="number" min="1" value="10"></div></div>',
+  pest:'<div class="calc-fields"><div><label>المساحة التقريبية بالمتر المربع</label><input id="calcArea" type="number" min="1" value="80"></div><div><label>حجم الانتشار</label><select id="calcPest"><option value="low">محدود</option><option value="high">واسع</option></select></div></div>',
+  aluminium:'<div class="calc-fields"><div class="full"><label>نوع العمل</label><select id="calcAlu"><option>نافذة ألمنيوم</option><option>باب ألمنيوم</option><option>تبديل زجاج</option></select></div><div class="full"><p class="muted">هذه الخدمة تحتاج قياساً ومعاينة، لذلك لا نعطي سعراً آلياً غير موثوق.</p></div></div>'
+ };
+ host.innerHTML=fields[type]||'';
+ document.getElementById('estimateValue').textContent='—';
+ document.getElementById('estimateExplain').textContent='أدخل التفاصيل واضغط على احسب السعر التقديري.';
+}
+function calculateEstimate(){
+ const type=document.getElementById('calcService').value;
+ const val=id=>Number(document.getElementById(id)?.value||0);
+ let low=0,high=0,explain='';
+ if(type==='cleaning'){let n=Math.max(1,val('calcRooms'));low=n<=2?2500:n<=3?3500:5000;high=n<=2?3500:n<=3?5000:6500;if(document.getElementById('calcLevel').value==='deep'){low+=1500;high+=2500;}explain='تقدير تنظيف حسب عدد الغرف. التنظيف العميق ومواد التنظيف والنوافذ الخارجية قد تزيد التكلفة.';}
+ if(type==='painting'){let a=val('calcArea');low=a*400;high=a*800;if(document.getElementById('calcMaterials').value==='included'){low+=a*250;high+=a*500;}explain='الحساب بالمتر المربع. المواد محسوبة تقديرياً فقط عند اختيارها، وإصلاح الرطوبة والتشققات الكبيرة غير مشمول.';}
+ if(type==='garden'){let a=val('calcGardenArea');let factor=document.getElementById('calcGardenType').value==='full'?50:20;low=Math.max(2000,a*factor);high=Math.max(5000,a*(factor+30));explain='تقدير زيارة حسب مساحة الحديقة ونوع العمل. النباتات والأسمدة ونقل المخلفات قد تكون إضافية.';}
+ if(type==='plumbing'){let n=Math.max(1,val('calcCount'));low=n*1500;high=n*3500;explain='للتدخلات البسيطة فقط؛ قطع الغيار والتكسير والأعطال المخفية والتنقل قد تضاف.';}
+ if(type==='electric'){let n=Math.max(1,val('calcCount'));low=n*1500;high=n*4000;explain='للأعمال الكهربائية البسيطة فقط؛ الأسلاك والقواطع والمواد والأعطال المعقدة غير مشمولة.';}
+ if(type==='carpentry'){let n=Math.max(1,val('calcCount'));low=n*1500;high=n*4500;explain='لإصلاحات بسيطة. الخشب والإكسسوارات والتصنيع حسب الطلب تحتاج عرض سعر منفصل.';}
+ if(type==='ac'){let n=Math.max(1,val('calcCount'));let install=document.getElementById('calcAcType').value==='install';low=n*(install?5000:3000);high=n*(install?8000:5000);explain='تقدير لكل جهاز. الأنابيب والنحاس والغاز والقطع وارتفاع مكان التركيب قد تزيد السعر.';}
+ if(type==='moving'){let load=document.getElementById('calcLoad').value,km=Math.max(1,val('calcKm'));let base=load==='small'?4000:load==='medium'?7000:10000;low=base+km*50;high=base+km*150;explain='تقدير نقلة حسب حجم الحمولة والمسافة. عدد العمال والطوابق والتغليف وفك الأثاث قد تضاف.';}
+ if(type==='pest'){let a=val('calcArea'),factor=document.getElementById('calcPest').value==='high'?60:30;low=Math.max(2500,a*factor);high=Math.max(6000,a*(factor+45));explain='تقدير زيارة أولية. نوع الحشرة والمواد وعدد الزيارات وشروط السلامة تؤثر على السعر.';}
+ if(type==='aluminium'){document.getElementById('estimateValue').textContent='معاينة وعرض سعر';document.getElementById('estimateExplain').textContent='يلزم قياس الفتحة وتحديد نوع الألمنيوم والزجاج والإكسسوارات قبل تحديد السعر.';window.khEstimate=null;return;}
+ low=Math.round(low/100)*100;high=Math.round(high/100)*100;
+ document.getElementById('estimateValue').textContent=low.toLocaleString('fr-FR')+' – '+high.toLocaleString('fr-FR')+' دج';
+ document.getElementById('estimateExplain').textContent=explain;
+ window.khEstimate={type,low,high,explain};
+}
+function requestCalculatedService(){
+ const map={cleaning:'تنظيف',painting:'طلاء',garden:'بستنة وتنسيق الحدائق',plumbing:'سباكة',electric:'كهرباء',carpentry:'نجارة',ac:'تركيب المكيفات',moving:'نقل الأثاث',pest:'مكافحة الحشرات',aluminium:'تركيب الألمنيوم'};
+ const type=document.getElementById('calcService').value;
+ openModal(map[type]||'خدمة أخرى');
+ if(window.khEstimate)document.getElementById('requestDesc').value='طلب تقدير '+document.getElementById('estimateValue').textContent+' — '+window.khEstimate.explain;
+}
+async function detectLocation(){
+ const status=document.getElementById('gpsStatus');
+ if(!navigator.geolocation){status.textContent='المتصفح لا يدعم تحديد الموقع. اختاري الولاية والبلدية يدوياً.';return;}
+ status.textContent='جارٍ طلب إذن تحديد الموقع الدقيق…';
+ navigator.geolocation.getCurrentPosition(async pos=>{
+   const lat=pos.coords.latitude,lon=pos.coords.longitude;
+   document.getElementById('requestAddress').value=`إحداثيات GPS: ${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+   status.textContent='تم تحديد الإحداثيات. جارٍ محاولة قراءة العنوان التقريبي…';
+   try{
+     const url=`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=18&addressdetails=1`;
+     const response=await fetch(url,{headers:{'Accept':'application/json'}});
+     if(!response.ok)throw new Error('geocoding unavailable');
+     const result=await response.json();
+     const a=result.address||{};
+     const locality=a.city||a.town||a.village||a.municipality||a.suburb||'';
+     const district=a.suburb||a.neighbourhood||a.quarter||a.residential||'';
+     const street=[a.road,a.house_number].filter(Boolean).join(' ');
+     if(district)document.getElementById('requestDistrict').value=district;
+     if(street)document.getElementById('requestAddress').value=street+' — '+`GPS: ${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+     status.textContent=(result.display_name?`العنوان التقريبي: ${result.display_name}. `:'')+'تحققي يدوياً من الولاية والبلدية والحي قبل إرسال الطلب.';
+   }catch(e){status.textContent='تم حفظ الإحداثيات، لكن تعذر تحويلها إلى عنوان نصي الآن. اختاري الولاية والبلدية وأدخلي الحي يدوياً.';}
+ },err=>{status.textContent='تعذر تحديد الموقع أو لم يُمنح الإذن. يمكنك إدخال العنوان يدوياً.';},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+
+function toggleDetails(btn){
+ const card=btn.closest('.service-card');
+ const panel=card.querySelector('.detail-extra');
+ const opened=panel.classList.toggle('show');
+ btn.textContent=opened?'إخفاء التفاصيل':'تفاصيل السعر';
+ if(opened) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderProviders(){let city=document.getElementById('cityFilter').value,wilaya=document.getElementById('filterWilaya').value,sort=document.getElementById('sortFilter').value;let arr=data.filter(x=>(!city||x.city===city)&&(!wilaya||wilayaOfCommune(x.city)===wilaya)&&(!selected||x.job===selected));arr.sort((a,b)=>sort==='rating'?b.rating-a.rating:a.name.localeCompare(b.name,'ar'));document.getElementById('providersList').innerHTML=arr.length?arr.map(x=>`<article class="provider"><div class="provider-top"><div class="avatar">${x.icon}</div><div><h3>${x.name}</h3><div class="muted">${x.job} · ${x.city}</div></div></div><div class="rating">★ ${x.rating.toFixed(1)} <span class="muted">بيانات عرض تجريبية وليست تقييماً موثقاً</span></div><p class="muted">${x.desc}</p><div><span class="tag">${x.job}</span><span class="tag">${x.city}</span></div><div class="provider-foot"><span class="muted">ملف توضيحي غير موثّق</span><button onclick="openModal('${x.job}','${x.city}')">اطلبه</button></div></article>`).join(''):'<div class="panel">ما لقيناش نتائج. جرب تبدل البلدية أو نوع الخدمة.</div>';document.getElementById('countLabel').textContent=arr.length+' نتائج تجريبية';}
+function chooseCat(el){document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));el.classList.add('active');selected=el.dataset.cat;renderProviders();document.getElementById('providers').scrollIntoView({behavior:'smooth'});}
+function resetFilters(){selected='';document.getElementById('filterWilaya').value='';populateCommune('filterWilaya','cityFilter');document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));renderProviders();}
+function searchProviders(){let q=document.getElementById('searchInput').value;let match=data.find(x=>(q.includes(x.job)||q.includes(x.city)));if(match){selected=match.job;let w=wilayaOfCommune(match.city);document.getElementById('filterWilaya').value=w;populateCommune('filterWilaya','cityFilter');document.getElementById('cityFilter').value=match.city;renderProviders();document.getElementById('providers').scrollIntoView({behavior:'smooth'});}else{document.getElementById('chatInput').value=q;sendChat();document.getElementById('assistant').scrollIntoView({behavior:'smooth'});}}
+function openModal(job,city){document.getElementById('requestModal').classList.add('open');if(job)document.getElementById('requestType').value=job;if(city){let w=wilayaOfCommune(city)||'68';document.getElementById('requestWilaya').value=w;populateCommune('requestWilaya','requestCity');document.getElementById('requestCity').value=city;}}
+function closeModal(){document.getElementById('requestModal').classList.remove('open');}
+function submitRequest(){let n=document.getElementById('customerName').value.trim(),p=document.getElementById('customerPhone').value.trim(),d=document.getElementById('requestDesc').value.trim(),w=document.getElementById('requestWilaya').value,c=document.getElementById('requestCity').value,dist=document.getElementById('requestDistrict').value.trim(),addr=document.getElementById('requestAddress').value.trim();if(!n||!p||!d||!w||!c||(!dist&&!addr)){document.getElementById('requestResult').innerHTML='<p style="color:#b34b36">أكملي الاسم والهاتف ووصف الخدمة والولاية والبلدية والحي أو أقرب معلم.</p>';return;}if(!/^(0[567])[0-9]{8}$/.test(p.replace(/[\s-]/g,''))){document.getElementById('requestResult').innerHTML='<p style="color:#b34b36">تحققي من رقم الهاتف: أدخلي 10 أرقام يبدأ بـ 05 أو 06 أو 07.</p>';return;}if(!document.getElementById('privacyConsent').checked){document.getElementById('requestResult').innerHTML='<p style="color:#b34b36">يرجى الاطلاع على سياسة الخصوصية والموافقة على حفظ البيانات محلياً لإكمال التجربة.</p>';return;}let req={name:n,phone:p,type:document.getElementById('requestType').value,wilaya:document.getElementById('requestWilaya').selectedOptions[0].text,city:c,district:dist,address:addr,desc:d,date:new Date().toLocaleString('ar-DZ')};try{let old=JSON.parse(localStorage.getItem('khidmatiRequests')||'[]');old.push(req);localStorage.setItem('khidmatiRequests',JSON.stringify(old));document.getElementById('requestResult').innerHTML='<p style="color:#176b58;font-weight:bold">تم حفظ طلبك التجريبي على هذا الجهاز بنجاح ✓</p>';}catch(e){document.getElementById('requestResult').innerHTML='<p style="color:#b34b36">تعذر الحفظ في هذا المتصفح. يمكنك متابعة استعراض المنصة دون إرسال بيانات.</p>';}}
+function sendChat(){let input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;let box=document.getElementById('messages');box.innerHTML+=`<div class="msg user">${escapeHtml(q)}</div>`;let text=q.toLowerCase(),job='خدمة عامة',tip='صف المشكلة بالتفصيل وحدد البلدية حتى يسهل العثور على مقدم الخدمة.';if(/ماء|حنفي|تسرب|أنبوب|روبيني/.test(text)){job='سباكة';tip='إذا كان هناك تسرب قوي، أغلق صمام الماء الرئيسي إن أمكن، ثم اطلب سباكاً.';}else if(/ضو|كهرب|قاطع|بريز|مصباح/.test(text)){job='كهرباء';tip='إذا لاحظت شرراً أو رائحة احتراق، افصل التيار من القاطع ولا تلمس الأسلاك.';}else if(/باب|خزانة|خشب|نجار/.test(text)){job='نجارة';tip='جهّز قياسات تقريبية وصورة للمشكل لمساعدة النجار على تقدير العمل.';}else if(/غسالة|ثلاجة|فرن|جهاز/.test(text)){job='تصليح أجهزة';tip='اذكر نوع الجهاز والماركة والعطل الظاهر، ولا تفتح الجهاز وهو موصول بالكهرباء.';}else if(/نظاف|تنظيف/.test(text)){job='تنظيف';tip='حدد مساحة المكان ونوع التنظيف المطلوب.';}else if(/صبغ|صباغ|طلاء|دهان|جدران/.test(text)){job='طلاء';tip='حدد مساحة الجدران وعدد الغرف واللون المرغوب، واطلب معاينة قبل الاتفاق على السعر.';}else if(/حديق|جاردين|عشب|أشجار|بستنة| jardinier/.test(text)){job='بستنة وتنسيق الحدائق';tip='حدد مساحة الحديقة وهل تحتاج قص العشب أو تقليم الأشجار أو تنسيقاً كاملاً.';}else if(/مكيف|كليم|تكييف|clim/.test(text)){job='تركيب المكيفات';tip='اذكر نوع المكيف والمشكل، وافصل الكهرباء قبل أي فحص.';}else if(/نقل|أثاث|عفش/.test(text)){job='نقل الأثاث';tip='حدد مكان الانطلاق والوجهة وحجم الأثاث والطابق إن وجد.';}else if(/حشرات|نمل|صراصير|فئران|قوارض/.test(text)){job='مكافحة الحشرات';tip='صف نوع الحشرة ومكان ظهورها، وأبعد الأطفال والحيوانات عن أي مواد معالجة.';}else if(/ألمنيوم|المنيوم|زجاج|نافذة|شباك/.test(text)){job='تركيب الألمنيوم';tip='جهّز القياسات التقريبية وصورة للمكان المطلوب.';}else if(/خياطة|سروال|قميص|تقصير/.test(text)){job='خياطة';tip='اشرح نوع التعديل أو القطعة المطلوبة.';}box.innerHTML+=`<div class="msg bot">حسب وصفك، الخدمة الأقرب هي: <b>${job}</b>.<br>${tip}<br><button style="margin-top:8px;padding:8px 12px" onclick="selectFromAI('${job}')">شوف مقدمي الخدمة</button></div>`;input.value='';box.scrollTop=box.scrollHeight;}
+function selectFromAI(job){selected=job;document.querySelectorAll('.cat').forEach(c=>{c.classList.toggle('active',c.dataset.cat===job)});renderProviders();document.getElementById('providers').scrollIntoView({behavior:'smooth'});}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+populateCommune('filterWilaya','cityFilter');
+populateCommune('requestWilaya','requestCity');
+updateCalculator();
+renderProviders();
+</script>
+</body></html>
